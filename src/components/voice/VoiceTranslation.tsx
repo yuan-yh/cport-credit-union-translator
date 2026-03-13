@@ -182,9 +182,15 @@ export function VoiceTranslation({
           setCurrentSpeaker(prev => prev === 'staff' ? 'customer' : 'staff');
         }, 2000);
       }
-    } catch (err) {
+    } catch (err: unknown) {
       console.error('Translation error:', err);
-      setError(err instanceof Error ? err.message : 'Translation failed');
+      const message =
+        err && typeof err === 'object' && 'error' in err && typeof (err as { error: unknown }).error === 'string'
+          ? (err as { error: string }).error
+          : err instanceof Error
+            ? err.message
+            : 'Translation failed';
+      setError(message);
       setState('idle');
     }
   };
@@ -245,27 +251,30 @@ export function VoiceTranslation({
             className="px-4 py-2 rounded-full flex items-center gap-2"
             style={{ backgroundColor: language.color }}
           >
-            <span className="text-lg">{language.flag}</span>
-            <p className="font-bold text-sm text-black">
+            <span className="text-xl">{language.flag}</span>
+            <p className="font-bold text-lg text-white drop-shadow-sm">
               {language.name} ↔ English
             </p>
           </motion.div>
 
           <div className="flex items-center gap-4">
+            {/* Speaker indicator - prominent badge */}
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="flex items-center gap-2"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border"
+              style={{
+                backgroundColor: currentSpeaker === 'staff' ? '#00A6A6' : `${language.color}`,
+                borderColor: currentSpeaker === 'staff' ? '#00D4AA' : `${language.color}CC`,
+                boxShadow: `0 0 20px ${currentSpeaker === 'staff' ? '#00A6A640' : `${language.color}40`}`,
+              }}
             >
               <motion.div
-                animate={{ opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                style={{ color: language.color }}
-                className="text-sm"
-              >
-                •
-              </motion.div>
-              <p className="text-sm text-white/50">
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+                className="w-2.5 h-2.5 rounded-full bg-white"
+              />
+              <p className="text-lg font-semibold text-white drop-shadow-sm">
                 {currentSpeaker === 'staff' ? 'Staff Speaking' : 'Customer Speaking'}
               </p>
             </motion.div>
@@ -299,21 +308,21 @@ export function VoiceTranslation({
                 transition={{ duration: 0.2 }}
               >
                 {state === 'listening' ? (
-                  <p className="text-xl font-light text-white/50 animate-pulse">
+                  <p className="text-2xl font-light text-white animate-pulse">
                     Listening...
                   </p>
                 ) : state === 'processing' ? (
-                  <p className="text-xl font-light text-white/50 animate-pulse">
+                  <p className="text-2xl font-light text-white animate-pulse">
                     Translating...
                   </p>
                 ) : state === 'speaking' ? (
-                  <p className="text-xl font-light text-white/50">
+                  <p className="text-2xl font-light text-white">
                     Playing translation...
                   </p>
                 ) : error ? (
-                  <p className="text-lg text-red-400">{error}</p>
+                  <p className="text-xl text-red-400">{error}</p>
                 ) : (
-                  <p className="text-lg text-white/30">
+                  <p className="text-2xl text-white">
                     Tap the microphone to speak
                   </p>
                 )}

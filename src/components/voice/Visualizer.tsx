@@ -145,47 +145,11 @@ export function Visualizer({ state, customerLanguageColor = "#00A6A6" }: Visuali
               <div className="w-8 h-8 border-4 border-white/30 border-t-white rounded-full animate-spin" />
             ) : state === 'speaking' ? (
               <SpeakingWaves />
-            ) : (
-              <MicIcon isListening={state === 'listening'} />
-            )}
+            ) : null}
           </motion.div>
         </div>
       </motion.div>
     </div>
-  );
-}
-
-function MicIcon({ isListening }: { isListening: boolean }) {
-  return (
-    <motion.svg
-      animate={{ scale: isListening ? [1, 1.1, 1] : 1 }}
-      transition={{ duration: 0.3, repeat: isListening ? Infinity : 0 }}
-      width="48"
-      height="48"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="text-white"
-    >
-      <path
-        d="M12 1a4 4 0 0 0-4 4v7a4 4 0 0 0 8 0V5a4 4 0 0 0-4-4Z"
-        fill="currentColor"
-        opacity={isListening ? 1 : 0.7}
-      />
-      <path
-        d="M19 10v2a7 7 0 0 1-14 0v-2"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        opacity={0.7}
-      />
-      <path
-        d="M12 19v4M8 23h8"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        opacity={0.5}
-      />
-    </motion.svg>
   );
 }
 

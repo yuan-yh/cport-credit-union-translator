@@ -128,7 +128,7 @@ export function VoiceControls({
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="mt-6 text-sm text-white/40"
+        className="mt-6 text-base text-white/70"
       >
         {isProcessing
           ? "Processing..."
